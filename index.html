@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Українська музика: Європейська сцена</title>
+<meta name="claude:search" content="Інтерактивний віртуальний театр-музей «Українська музика: Європейська сцена» (альфа-версія): вхідна зала, кімната за лаштунками з п’ятьма дверима, гримерки Соломії Крушельницької, Василя Сліпака та Джамали, велика концертна сцена. Темний розкішний інтер’єр з оксамитом і золотом, навігація кліками по дверях. Схоже на віртуальну екскурсію оперним театром.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/rooms.css">
+<link rel="stylesheet" href="css/stage.css">
+
+</head>
+<body>
+<div id="app">
+ <div id="bar"><button id="bBack" type="button">← Назад</button><button id="bHome" type="button">⌂ Головна кімната</button><span class="crumb" id="crumb"></span></div>
+
+ <!-- 1. ВХІД -->
+ <section class="room on" id="entrance" data-title="Вхідна зала">
+  <div class="inner damask vignette entrance">
+   <div class="cornice"></div><div class="col l"></div><div class="col r"></div><div class="chand"></div><div class="wainscot"></div><div class="floor"></div>
+   <div class="portal">
+    <h1 class="logo">Українська музика: Європейська сцена</h1>
+        <p>Вітаємо в проєкті «Українська музика: Європейська сцена» — інтерактивному театрі-музеї української музики! Тут ви зможете зазирнути за лаштунки, познайомитися з українськими митцями та відкрити їхній шлях до європейської сцени. Досліджуйте приміщення, натискайте на двері та відкривайте нові зали.</p>
+<button class="bigdoor" data-go="backstage" aria-label="Увійти за лаштунки">
+ <span class="bd-ent"><i class="cm"></i></span>
+ <span class="bd-col l"><i class="cp"></i><i class="sh"></i><i class="fl"></i><i class="bs"></i><i class="pd"></i></span>
+ <span class="bd-col r"><i class="cp"></i><i class="sh"></i><i class="fl"></i><i class="bs"></i><i class="pd"></i></span>
+ <span class="bd-fr"><span class="bd-op">
+  <span class="bd-in"></span>
+  <span class="bd-tr"><i class="sc1"></i><i class="sc2"></i></span>
+  <span class="bd-lv">
+   <span class="lv l"><i class="pn" style="top:3%;height:19%"></i><i class="pn" style="top:25%;height:21%"></i><i class="pn" style="top:49%;height:21%"></i><i class="pn" style="top:73%;height:22%"></i><i class="hp"></i><i class="hd"></i></span>
+   <span class="lv r"><i class="pn" style="top:3%;height:19%"></i><i class="pn" style="top:25%;height:21%"></i><i class="pn" style="top:49%;height:21%"></i><i class="pn" style="top:73%;height:22%"></i></span>
+  </span>
+ </span></span>
+ <span class="bd-sheen"></span>
+</button>
+    <div class="how">Натискайте на двері, щоб перейти до відповідних приміщень. Інтерактивні об’єкти підсвічуються під час наведення.</div>
+    <div style="font-family:var(--serif);color:var(--gold2);font-size:15px;letter-spacing:.1em;border-top:1px solid rgba(198, 144, 27, 0.4);padding-top:6px;margin-top:2px">Виконав: Ковалевський Олександр, учень 11-А класу</div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 2. ЗА ЛАШТУНКАМИ -->
+ <section class="room" id="backstage" data-title="За лаштунками">
+  <div class="inner scn vignette" id="bsScene">
+   <div class="pl" id="bsPl"></div>
+   <div class="bwall"><div class="doors">
+    <i class="sc" style="left:3.2%"></i>
+    <i class="sc" style="left:26.6%"></i>
+    <i class="sc" style="left:50%"></i>
+    <i class="sc" style="left:73.4%"></i>
+    <i class="sc" style="left:96.8%"></i>
+    <div class="bd"><div class="plq">Соломія Крушельницька</div><div class="dw"><i class="cn"></i><button class="dr" data-go="kr" aria-label="Соломія Крушельницька"><span class="rv"></span><span class="lf"><i></i></span></button></div></div>
+    <div class="bd"><div class="plq">Василь Сліпак</div><div class="dw"><i class="cn"></i><button class="dr" data-go="sl" aria-label="Василь Сліпак"><span class="rv"></span><span class="lf"><i></i></span></button></div></div>
+    <div class="bd"><div class="plq">Оксана Линів</div><div class="dw"><i class="cn"></i><button class="dr" data-go="ol" aria-label="Оксана Линів"><span class="rv"></span><span class="lf"><i></i></span></button></div></div>
+    <div class="bd"><div class="plq">Музейні зали</div><div class="dw"><i class="cn"></i><button class="dr" data-go="halls" aria-label="Музейні зали"><span class="rv"></span><span class="lf"><i></i></span></button></div></div>
+   </div></div>
+   <div class="chand" style="top:0;transform:scale(1.25);transform-origin:top"></div>
+   <div class="pl" id="bsD5"></div>
+   <button class="d5btn" id="bsBtn" data-go="stage" aria-label="Головна сцена"></button>
+   <div class="d5l" id="bsLbl">Головна сцена</div>
+   <div class="cap">За лаштунками</div>
+  </div>
+ </section>
+
+ <!-- 3. КІМНАТИ ПІДГОТОВКИ (створюються скриптом з конфігурації) -->
+ <div id="dressings"></div>
+ <div id="museum"></div>
+ <!-- 4. СЦЕНА -->
+ <section class="room" id="stage" data-title="Головна сцена" data-back="backstage">
+  <div class="inner scn vignette" id="stScene">
+   <div class="pl" id="stPl"></div>
+   <div class="pw"><span class="pc l"></span><span class="pc r"></span>
+    <div class="op"><div class="pl" id="stIn"></div><div class="dc" style="clip-path:polygon(0 0,40% 0,30% 22%,20% 55%,17% 100%,0 100%)"></div><div class="dc" style="clip-path:polygon(100% 0,60% 0,70% 22%,80% 55%,83% 100%,100% 100%)"></div>
+     <span class="ts" style="left:19%;top:54%"></span><span class="ts" style="left:79.6%;top:54%"></span><div class="pel"></div><div class="swg"></div>
+     <button class="stbtn" data-soon="stage" aria-label="Сучасна європейська сцена"></button></div>
+   </div>
+   <div class="fresco"></div>
+   <div class="chand ch2"></div>
+   <div class="pl" id="stFr"></div>
+   <div class="ramp"></div>
+   <button class="pitbtn" id="pitBtn" style="clip-path:polygon(22.6% 67%,77.4% 67%,80.3% 75.8%,19.7% 75.8%)" data-soon="map" aria-label="Європейська карта"></button><div class="gb"></div>
+   <button class="seatbtn" id="seatBtn" data-seats="1" aria-label="Глядацькі місця"></button>
+   <span class="hint" style="left:50%;top:40%">Сцена · «Сучасна європейська сцена»</span>
+   <span class="hint" style="left:55%;top:71%">Оркестрова яма · Європейська карта</span>
+   <span class="hint" style="left:50%;top:90%">Глядацькі місця · концертне світло</span>
+  </div>
+ </section>
+</div>
+<!-- index.html: вставити ПЕРЕД рядком <div id="toast" role="status"></div> -->
+<div id="exhibit" role="dialog" aria-modal="true" aria-labelledby="exT" aria-hidden="true"><div class="exh"><button class="exx" id="exX" type="button" aria-label="Закрити">×</button><figure class="exf" id="exF"></figure><div class="ext"><span class="exd" id="exD"></span><h3 id="exT"></h3><div id="exP"></div></div></div></div>
+<div id="euro" role="dialog" aria-modal="true" aria-labelledby="euT" aria-hidden="true"><div class="eu">
+ <button class="exx" id="euX" type="button" aria-label="Закрити">×</button>
+ <div class="eu-fx"><i class="ar a1"></i><i class="ar a2"></i><i class="ar a3"></i><i class="ar a4"></i><i class="ray" style="left:4%"></i><i class="ray" style="left:24%;animation-delay:-2s"></i><i class="ray" style="left:44%;animation-delay:-4s"></i><i class="ray" style="left:64%;animation-delay:-1s"></i><i class="ray" style="left:80%;animation-delay:-3s"></i></div>
+ <header class="eu-h"><span class="eu-k">Європейська сцена · наші дні</span><h3 id="euT">Сучасна європейська сцена</h3></header>
+ <div class="eu-g" id="euG"></div>
+ <div class="eu-d" id="euD" aria-live="polite"></div>
+ <div class="eu-f"><button class="cta" id="euB" type="button">← Повернутися на сцену</button></div>
+</div></div>
+<div id="emap" role="dialog" aria-modal="true" aria-labelledby="emT" aria-hidden="true"><div class="em">
+ <button class="exx" id="emX" type="button" aria-label="Закрити">×</button>
+ <header class="em-h"><span class="em-k">Оркестрова яма · Європейська карта</span><h3 id="emT">Європейська карта української музики</h3><p>Натисніть на країну або місто на мапі, щоб дізнатися, як воно пов’язане з творчістю українських митців.</p></header>
+ <div class="em-b">
+  <div><div class="em-m" id="emM"></div><div class="em-cc" id="emCC"></div></div>
+  <div class="em-d" id="emD" aria-live="polite"></div>
+ </div>
+ <p class="em-n"><b>Поза межами Європи</b> · Нью-Йорк, США, 2024 — дебют Оксани Линів у Metropolitan Opera (опера Джакомо Пуччіні «Турандот»).</p>
+ <div class="em-f"><button class="cta" id="emB" type="button">← Повернутися на сцену</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<div id="modal"><div><h3 id="mT"></h3><p id="mP"></p><button class="cta" id="mX" type="button">Закрити</button></div></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

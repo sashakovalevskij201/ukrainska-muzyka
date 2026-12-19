@@ -1,0 +1,173 @@
+/* main.css — змінні, базові стилі, верхня панель, вхідна зала, спільні елементи сцен */
+:root{--gold:#d9b25f;--gold2:#f3dc9c;--wood:#5b2c12;--wood2:#341708;--red:#7a0f1c;--red2:#450812;--ink:#fbf1dc;
+--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#fbf1dc}}
+:root[data-theme="dark"]{--ink:#fbf1dc}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box;margin:0}
+body{height:100%;background:#120406;color:var(--ink);font-family:var(--sans);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#app{position:relative;height:100%;overflow:hidden}
+.room{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .8s ease,transform 1s ease,visibility .8s;overflow:auto}
+.room.on{opacity:1;visibility:visible;transform:none}
+.inner{position:relative;min-height:100%;width:100%}
+.damask{background:
+ radial-gradient(circle at 50% 50%,rgba(255,120,120,.16) 0 4px,transparent 5px) 0 0/34px 34px,
+ radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.28) 0 7px,transparent 8px) 17px 17px/34px 34px,
+ linear-gradient(var(--red),var(--red2))}
+.vignette:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 35%,rgba(0,0,0,.7))}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:.04em}
+.gold{color:var(--gold2);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+/* top bar */
+#bar{position:absolute;z-index:50;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;gap:10px;align-items:center;padding:12px 16px;pointer-events:none;transition:opacity .5s}
+#bar button,#bar span{pointer-events:auto}
+#bar button{padding:8px 16px;border:1px solid var(--gold);border-radius:30px;background:rgba(30,8,10,.72);backdrop-filter:blur(6px);font-size:14px;letter-spacing:.05em;transition:.25s}
+#bar button:hover{background:var(--gold);color:#2a0d08}
+#bar .crumb{margin-left:auto;font-family:var(--serif);font-size:18px;color:var(--gold2);text-shadow:0 1px 8px #000}
+/* ENTRANCE */
+.entrance{display:grid;place-items:stretch center;padding:54px 16px 5vh}
+.entrance .wainscot{position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(90deg,var(--wood) 0 140px,var(--wood2) 140px 146px);border-top:6px solid var(--gold);box-shadow:inset 0 20px 30px rgba(0,0,0,.5)}
+.entrance .floor{position:absolute;left:0;right:0;bottom:0;height:9%;background:repeating-linear-gradient(45deg,#2b140a 0 22px,#3f1f0f 22px 44px)}
+.cornice{position:absolute;top:0;left:0;right:0;height:11%;background:linear-gradient(#e9dcb9,#b99a52 70%,#6b4a14);border-bottom:4px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.portal{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:900px;gap:10px}
+.portal p{max-width:720px}
+@media (max-height:760px){.portal p{font-size:13px;line-height:1.5;padding:10px 16px}.portal .how{font-size:12px}.cta{padding:9px 26px}}
+.portal .logo{font-size:max(18px,min(54px,4.2vw));line-height:1.1;white-space:nowrap;padding-bottom:.08em;margin-top:auto;background:linear-gradient(#fff2c0,#c9962f 55%,#8a5e14);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(0,0,0,.8))}
+.portal .sub{font-family:var(--serif);font-size:clamp(20px,3.4vw,30px);color:var(--gold2);letter-spacing:.08em}
+.portal p{background:rgba(28,6,10,.62);border:1px solid rgba(217,178,95,.45);padding:16px 22px;border-radius:4px;line-height:1.65;font-weight:300;backdrop-filter:blur(4px)}
+.portal .how{font-size:14px;color:#e9d29b;font-style:italic}
+/* ВХІДНІ ДВЕРІ — барокове різьблене порталне обрамлення (антаблемент, колони на п'єдесталах, стулки з фільонками) */
+.bigdoor{--gl:#dcc488;--gm:#b49247;--gd:#7d5d28;--gk:#3f2b10;--w:clamp(150px,min(max(23vw,200px),calc((100vh - 470px)/1.22)),330px);
+ --cyl:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.1) 22%,rgba(255,232,180,.2) 42%,rgba(0,0,0,.04) 62%,rgba(0,0,0,.8));
+ font-size:calc(var(--w)/20);position:relative;display:block;width:var(--w);height:calc(var(--w)*1.22);order:9;margin:auto 0 0;perspective:1100px;
+ filter:drop-shadow(0 1.4em 1.5em rgba(0,0,0,.78));transition:filter .5s,transform .5s}
+.bigdoor span,.bigdoor i{position:absolute;display:block}
+.bigdoor:before{content:"";position:absolute;left:-16%;right:-16%;bottom:-2.5%;height:7%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.75),transparent 70%);pointer-events:none}
+.bigdoor:hover,.bigdoor:focus-visible{outline:0;
+ filter:drop-shadow(0 0 1.6em rgba(255,196,96,.8)) drop-shadow(0 0 .5em rgba(255,214,130,.55)) drop-shadow(0 1.4em 1.5em rgba(0,0,0,.78))}
+
+/* 1. антаблемент: карниз, єгипетські яйця, дентикули, різьблений фриз, медальйон */
+.bigdoor .bd-ent{left:-6%;right:-6%;top:0;height:21%;z-index:5;box-shadow:0 1em 1.8em rgba(0,0,0,.75),inset 0 1px 0 rgba(255,244,200,.8);
+ background:
+ linear-gradient(180deg,rgba(255,255,255,.2),transparent 18%) 0 49%/100% 37% no-repeat,
+ radial-gradient(circle at 50% 50%,var(--gm) 0 9%,transparent 10%) 0 49%/2.4em 37% repeat-x,
+ linear-gradient(#33180a,#2e1306 55%,#2c1409) 0 49%/100% 37% no-repeat,
+ linear-gradient(var(--gd),var(--gl) 40%,var(--gd)) 0 46%/100% 3% no-repeat,
+ repeating-linear-gradient(90deg,var(--gm) 0 .5em,#24110a .5em .62em,var(--gm) .62em .92em,#2a1206 .92em 1.04em) 0 30%/100% 16% no-repeat,
+ radial-gradient(ellipse .42em .7em at 50% 50%,var(--gm) 0 52%,#2a1206 58%,transparent 64%) 0 21%/1.05em 9% repeat-x,
+ linear-gradient(#2a1206,#33180a) 0 20%/100% 10% no-repeat,
+ linear-gradient(var(--gk),var(--gl) 28%,var(--gm) 62%,var(--gk)) 0 0/100% 20% no-repeat,
+ linear-gradient(var(--gl),var(--gm) 45%,var(--gk)) 0 86%/100% 14% no-repeat}
+.bigdoor .bd-ent .cm{left:50%;top:30%;width:15%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:2;
+ background:radial-gradient(circle at 35% 30%,var(--gl) 0 6%,transparent 14%),radial-gradient(circle,var(--gl) 0 12%,var(--gd) 14% 18%,var(--gm) 20% 38%,var(--gk) 40% 44%,var(--gl) 46% 62%,var(--gd) 64% 70%,var(--gm) 72%);
+ box-shadow:0 0 0 .16em #2a1206,0 .3em .7em rgba(0,0,0,.8),inset 0 0 .5em rgba(0,0,0,.5)}
+.bigdoor .bd-ent .cm:before,.bigdoor .bd-ent .cm:after{content:"";position:absolute;top:34%;width:150%;height:34%;background:radial-gradient(circle at 18% 50%,var(--gm) 0 20%,transparent 23%),radial-gradient(circle at 40% 50%,var(--gm) 0 15%,transparent 18%),linear-gradient(90deg,transparent 52%,var(--gm) 52% 100%) 0 50%/100% .14em no-repeat}
+.bigdoor .bd-ent .cm:before{right:118%;transform:scaleX(-1)}.bigdoor .bd-ent .cm:after{left:118%}
+
+/* 2. колони: п'єдестал, канельована нижня третина, різьблений стовбур, коринфська капітель */
+.bigdoor .bd-col{top:19%;bottom:0;width:18%;z-index:4}
+.bigdoor .bd-col.l{left:3%}.bigdoor .bd-col.r{right:3%}
+.bigdoor .bd-col i{left:0;right:0}
+.bigdoor .bd-col .cp{top:0;height:11%;
+ background:var(--cyl),
+ radial-gradient(circle at 7% 34%,var(--gl) 0 9%,var(--gk) 10% 13%,var(--gm) 14% 21%,var(--gk) 22% 25%,transparent 27%),
+ radial-gradient(circle at 93% 34%,var(--gl) 0 9%,var(--gk) 10% 13%,var(--gm) 14% 21%,var(--gk) 22% 25%,transparent 27%),
+ radial-gradient(ellipse 46% 92% at 50% 100%,var(--gl) 0 46%,var(--gk) 54%,transparent 60%) 0 100%/33.34% 78% repeat-x,
+ linear-gradient(90deg,var(--gd),var(--gl) 40%,var(--gm) 70%,var(--gk))}
+.bigdoor .bd-col .cp:before{content:"";position:absolute;left:-12%;right:-12%;top:-20%;height:26%;background:linear-gradient(var(--gl),var(--gm) 55%,var(--gk));border-radius:.15em;box-shadow:0 .4em .7em rgba(0,0,0,.7)}
+.bigdoor .bd-col .sh{top:11%;height:43%;
+ background:var(--cyl),
+ linear-gradient(var(--gl),var(--gd)) 0 0/100% 2.4% no-repeat,linear-gradient(var(--gd),var(--gl)) 0 100%/100% 2.4% no-repeat,
+ radial-gradient(ellipse .42em .7em at 50% 50%,rgba(184,148,76,.5) 0 50%,transparent 58%) 0 0/1.8em 2.6em,
+ repeating-linear-gradient(62deg,#1c0d06 0 .24em,#3a1e0e .24em .52em,#563318 .52em .6em,#3a1e0e .6em .82em),#2a1409}
+.bigdoor .bd-col .fl{top:54%;height:23%;
+ background:var(--cyl),repeating-linear-gradient(90deg,#c4aa6c 0 .13em,#a58645 .13em .32em,#6a5024 .32em .42em,#a58645 .42em .52em)}
+.bigdoor .bd-col .fl:before{content:"";position:absolute;left:0;right:0;top:0;height:3%;background:linear-gradient(var(--gl),var(--gd));box-shadow:0 .2em .4em rgba(0,0,0,.6)}
+.bigdoor .bd-col .bs{top:77%;height:4%;left:-7%;right:-7%;border-radius:.3em;background:linear-gradient(var(--gl),var(--gm) 45%,var(--gk));box-shadow:0 .4em .6em rgba(0,0,0,.7)}
+.bigdoor .bd-col .pd{top:81%;bottom:0;left:-15%;right:-15%;
+ background:linear-gradient(90deg,#1e0c04,#35190a 18%,#3e200e 45%,#35190a 80%,#1e0c04);
+ box-shadow:inset 0 0 .6em rgba(0,0,0,.6),0 .5em .9em rgba(0,0,0,.7);border-bottom:.35em solid #2a1206}
+.bigdoor .bd-col .pd:before{content:"";position:absolute;left:0;right:0;top:-1px;height:12%;background:linear-gradient(var(--gl),var(--gd) 60%,var(--gk));box-shadow:0 .25em .5em rgba(0,0,0,.6)}
+.bigdoor .bd-col .pd:after{content:"";position:absolute;left:17%;right:17%;top:26%;bottom:16%;border:.12em solid var(--gm);
+ background:linear-gradient(135deg,#46250f,#2c1409);box-shadow:inset 0 0 0 .2em #24110a,inset .15em .2em .5em rgba(0,0,0,.6),.1em .15em .3em rgba(0,0,0,.5)}
+
+/* 3. архітрав із різьбленою облямівкою */
+.bigdoor .bd-fr{left:23%;right:23%;top:21%;bottom:0;z-index:3;
+ background:linear-gradient(90deg,#24110a,#46250f 18%,#583016 50%,#46250f 82%,#24110a);
+ box-shadow:inset 0 0 0 .18em #2a1206,inset 0 0 0 .3em var(--gm),inset 0 0 0 .42em #2c1409,inset 0 0 0 .6em #46250f,inset 0 0 0 .7em rgba(217,178,95,.8),0 0 1.2em rgba(0,0,0,.8)}
+.bigdoor .bd-op{left:6%;right:6%;top:4.5%;bottom:0;overflow:hidden;perspective:1000px;background:#1a0a04;box-shadow:inset 0 0 1.6em #000,inset 0 .6em 1em rgba(0,0,0,.8)}
+/* світло коридору за стулками */
+.bigdoor .bd-in{inset:0;opacity:.22;transition:opacity .7s;
+ background:radial-gradient(ellipse 34% 48% at 50% 50%,#fffbe6 0,#ffe3a0 30%,rgba(255,196,100,.5) 62%,transparent 80%),
+ linear-gradient(90deg,#4a2210,#c07a38 20%,#c07a38 80%,#4a2210),linear-gradient(#2a1206,#7a3d1a)}
+.bigdoor .bd-in:before{content:"";position:absolute;inset:0;clip-path:polygon(0 100%,36% 56%,64% 56%,100% 100%);
+ background:repeating-conic-gradient(from 90deg at 50% 50%,rgba(60,25,8,.45) 0 1.2deg,transparent 1.2deg 7deg),linear-gradient(#fff0b8,#c88a3e 55%,#6a3412)}
+.bigdoor .bd-in:after{content:"";position:absolute;left:30%;right:30%;top:20%;height:22%;border-radius:50%;background:radial-gradient(#fff6c8,transparent 70%)}
+.bigdoor:hover .bd-in,.bigdoor:focus-visible .bd-in{opacity:1}
+/* різьблена фрамуга */
+.bigdoor .bd-tr{left:0;right:0;top:0;height:21%;z-index:2;
+ background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 40%),linear-gradient(#3e200e,#2c1409);
+ box-shadow:inset 0 -.4em .6em rgba(0,0,0,.65),inset 0 0 0 .16em #2a1206,inset 0 0 0 .26em rgba(217,178,95,.9)}
+.bigdoor .bd-tr:before{content:"";position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,var(--gl) 0 8%,var(--gm) 10% 28%,var(--gl) 30% 42%,var(--gk) 44% 50%,var(--gm) 52% 70%,var(--gd) 72%);box-shadow:0 0 0 .14em #2a1206,0 .25em .5em rgba(0,0,0,.7)}
+.bigdoor .bd-tr i{top:22%;bottom:22%;width:30%;background:radial-gradient(circle at 22% 50%,var(--gm) 0 13%,transparent 15%),radial-gradient(circle at 46% 50%,var(--gm) 0 11%,transparent 13%),repeating-linear-gradient(90deg,rgba(217,178,95,.85) 0 .12em,transparent .12em .45em)}
+.bigdoor .bd-tr .sc1{left:6%}.bigdoor .bd-tr .sc2{right:6%;transform:scaleX(-1)}
+
+/* 4. стулки: горіх/дуб з вертикальними волокнами, 4 фігурні фільонки */
+.bigdoor .bd-lv{left:0;right:0;top:21%;bottom:0;z-index:3;display:flex}
+.bigdoor .bd-lv .lv{position:relative;display:block;flex:1;transition:transform .9s cubic-bezier(.3,.7,.25,1),filter .9s;
+ background:
+ repeating-linear-gradient(90deg,rgba(50,20,6,.28) 0 1px,transparent 1px 9px),
+ repeating-linear-gradient(90deg,rgba(255,206,140,.07) 0 2px,transparent 2px 13px),
+ repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px),
+ linear-gradient(90deg,#46250f,#5e3317 28%,#512b12 52%,#6e3e1c 78%,#3e200e)}
+.bigdoor .bd-lv .lv.l{transform-origin:left center;box-shadow:inset -.12em 0 .25em #1c0a04,inset 0 0 1.2em rgba(0,0,0,.55)}
+.bigdoor .bd-lv .lv.r{transform-origin:right center;box-shadow:inset .12em 0 .25em #1c0a04,inset 0 0 1.2em rgba(0,0,0,.55)}
+.bigdoor:hover .lv.l,.bigdoor:focus-visible .lv.l{transform:rotateY(-64deg);filter:brightness(.82)}
+.bigdoor:hover .lv.r,.bigdoor:focus-visible .lv.r{transform:rotateY(64deg);filter:brightness(.82)}
+.bigdoor .lv .pn{left:14%;right:14%;border:.1em solid var(--gm);border-radius:.18em .18em .5em .5em/.18em .18em .5em .5em;
+ background:linear-gradient(135deg,rgba(255,226,170,.12),transparent 40%),
+  repeating-linear-gradient(90deg,rgba(50,20,6,.25) 0 1px,transparent 1px 7px),linear-gradient(135deg,#6e3e1c,#46250f 60%,#3a1d0c);
+ box-shadow:inset 0 0 0 .2em #5a2c10,inset 0 0 0 .3em rgba(217,178,95,.85),inset .18em .24em .5em .2em rgba(0,0,0,.55),inset -.1em -.1em .3em rgba(255,214,150,.3),.12em .2em .35em rgba(0,0,0,.55)}
+.bigdoor .lv .pn:first-child{border-radius:.18em;}
+.bigdoor .lv:before{content:"";position:absolute;top:0;bottom:0;width:.22em;left:0;z-index:2;background:linear-gradient(#0c0604,#0c0604) 0 15%/100% 7% no-repeat,linear-gradient(#0c0604,#0c0604) 0 78%/100% 7% no-repeat}
+.bigdoor .lv.r:before{left:auto;right:0}
+/* бронзова ручка-важіль із замковою щілиною (ліва стулка) */
+.bigdoor .lv .hp{right:5%;top:47%;width:.95em;height:3.2em;border-radius:.45em;z-index:3;
+ background:radial-gradient(circle at 50% 66%,#060201 0 .2em,transparent .23em),linear-gradient(#060201,#060201) 50% 78%/.1em .55em no-repeat,linear-gradient(90deg,var(--gd),var(--gl) 45%,var(--gd) 70%,var(--gk));
+ box-shadow:0 .1em .35em rgba(0,0,0,.8),inset 0 0 0 1px rgba(60,30,6,.6)}
+.bigdoor .lv .hd{right:9%;top:50%;width:1em;height:1em;border-radius:50%;z-index:4;background:radial-gradient(circle at 35% 30%,var(--gl),var(--gm) 60%,var(--gk));box-shadow:0 0 .25em #000}
+.bigdoor .lv .hd:after{content:"";position:absolute;right:30%;top:22%;width:3.3em;height:.55em;border-radius:.3em;background:linear-gradient(var(--gl),var(--gm) 55%,var(--gk));box-shadow:0 .15em .25em rgba(0,0,0,.75)}
+.bigdoor .lv.r .hp,.bigdoor .lv.r .hd{display:none}
+
+/* золотий відблиск по позолоті при наведенні */
+.bigdoor .bd-sheen{inset:0;z-index:6;pointer-events:none;mix-blend-mode:soft-light;opacity:0;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,240,200,.5) 50%,transparent 62%) 160% 0/250% 100% no-repeat}
+.bigdoor:hover .bd-sheen,.bigdoor:focus-visible .bd-sheen{opacity:1;animation:bdsheen 1.6s ease-out 1}
+@keyframes bdsheen{from{background-position:160% 0}to{background-position:-60% 0}}
+
+/* ГЛИБИНА: м'яка тінь порталу на стіну (віньєтування по краях), відблиск люстри зверху, світло на порозі */
+.bigdoor:after{content:"";position:absolute;z-index:-1;left:-26%;right:-26%;top:-8%;bottom:-3%;pointer-events:none;
+ background:radial-gradient(ellipse 50% 54% at 50% 56%,rgba(12,2,4,.62),rgba(12,2,4,.32) 52%,transparent 100%)}
+.bigdoor .bd-ent:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 62% 130% at 50% -25%,rgba(255,234,186,.5),transparent 70%),linear-gradient(90deg,rgba(0,0,0,.3),transparent 22% 78%,rgba(0,0,0,.3))}
+.bigdoor .bd-col .sh:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,226,170,.16),transparent 38%,rgba(0,0,0,.35))}
+.bigdoor .bd-op:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;z-index:2;pointer-events:none;opacity:0;transition:opacity 1s;
+ background:radial-gradient(ellipse 78% 100% at 50% 100%,rgba(255,224,160,.85),rgba(255,196,110,.35) 55%,transparent 80%)}
+.bigdoor:hover .bd-op:after,.bigdoor:focus-visible .bd-op:after,#entrance:not(.on) .bigdoor .bd-op:after{opacity:1}
+.bigdoor:hover:before,.bigdoor:focus-visible:before{background:radial-gradient(ellipse,rgba(255,200,110,.5),rgba(0,0,0,.45) 45%,transparent 72%)}
+@keyframes fl{to{opacity:.8}}
+/* спільні шари перспективних сцен (використовують коридор і сцена) */
+.scn{min-width:900px;min-height:max(100%,560px);overflow:hidden;background:#1a0705}
+.pl{position:absolute;inset:0;pointer-events:none}
+.ln{position:absolute;left:0;right:0;height:1px}
+.col{position:absolute;z-index:1;top:11%;bottom:9%;width:clamp(30px,5vw,70px);background:repeating-linear-gradient(90deg,#f1dca0 0 3px,#a8741f 3px 6px),#a8741f;box-shadow:inset 8px 0 14px rgba(255,255,255,.12),inset -12px 0 18px rgba(0,0,0,.55),0 0 40px rgba(0,0,0,.8)}
+.col:before,.col:after{content:"";position:absolute;left:-14%;right:-14%;height:3.4%;background:linear-gradient(#fff0b0,#8a5e14);box-shadow:0 6px 14px rgba(0,0,0,.6)}
+.col:before{top:-1.5%}
+.col:after{bottom:-1%}
+.col.l{left:6%}
+.col.r{right:6%}
+@media (max-width:760px){.col{display:none}}
+.gl{position:absolute;width:var(--s);height:calc(var(--s)*2.2);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse,#fff7d2 0 16%,rgba(255,205,110,.6) 32%,transparent 70%);pointer-events:none}
+@media (max-width:640px){#bar .crumb{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
